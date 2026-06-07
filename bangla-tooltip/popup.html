@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  width: 320px;
+  background: #0e0e1c;
+  color: #f1faee;
+  font-family: 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+  min-height: 200px;
+}
+
+/* ── Top bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.flag { font-size: 22px; }
+.brand { flex:1; }
+.brand-name { font-size: 14px; font-weight: 800; color: #f1faee; }
+.brand-sub  { font-size: 10px; color: #555; margin-top: 1px; }
+
+/* Toggle */
+.switch { position:relative; width:36px; height:20px; flex-shrink:0; }
+.switch input { display:none; }
+.slider {
+  position:absolute; inset:0;
+  background:#2a2a40; border-radius:20px; cursor:pointer;
+  transition: background 0.2s;
+}
+.slider:before {
+  content:''; position:absolute;
+  width:14px; height:14px; left:3px; top:3px;
+  background:#fff; border-radius:50%; transition:transform 0.2s;
+}
+input:checked + .slider { background: #e63946; }
+input:checked + .slider:before { transform: translateX(16px); }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.tab {
+  flex: 1; padding: 9px 0; text-align: center;
+  font-size: 11px; font-weight: 600; color: #555;
+  cursor: pointer; border: none; background: none;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab.active { color: #e63946; border-bottom-color: #e63946; }
+
+/* ── Panels ── */
+.panel { display: none; padding: 14px 16px; }
+.panel.active { display: block; }
+
+/* Home panel */
+.info-box {
+  background: #171728;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.info-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0;
+}
+.info-row + .info-row { border-top: 1px solid rgba(255,255,255,0.05); }
+.info-icon { font-size: 14px; width: 20px; text-align:center; }
+.info-text { font-size: 11px; color: #adb5bd; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(230,57,70,0.1);
+  border: 1px solid rgba(230,57,70,0.25);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px; color: #e63946;
+  margin-top: 4px;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%; background: #e63946;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+
+/* Vocab panel */
+.vocab-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.vocab-count { font-size: 11px; color: #555; }
+.btn-clear {
+  font-size: 10px; background: none; border: 1px solid #2a2a40;
+  color: #e63946; border-radius: 4px; padding: 3px 8px; cursor: pointer;
+}
+.btn-clear:hover { background: rgba(230,57,70,0.1); }
+
+.vocab-empty {
+  text-align: center; padding: 24px 0;
+  font-size: 12px; color: #3d3d5c;
+  line-height: 1.7;
+}
+.vocab-empty .emoji { font-size: 28px; display: block; margin-bottom: 8px; }
+
+.vocab-list { max-height: 300px; overflow-y: auto; }
+.vocab-list::-webkit-scrollbar { width: 4px; }
+.vocab-list::-webkit-scrollbar-track { background: transparent; }
+.vocab-list::-webkit-scrollbar-thumb { background: #2a2a40; border-radius: 4px; }
+
+.vocab-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px;
+  background: #171728;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  animation: bt-slidein 0.2s ease;
+}
+@keyframes bt-slidein {
+  from { opacity:0; transform: translateX(-6px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+.vocab-en {
+  font-size: 13px; font-weight: 600; color: #f1faee; flex:1;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.vocab-bn {
+  font-size: 13px; color: #adb5bd; flex:1;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-align: right;
+}
+.vocab-del {
+  background: none; border: none; color: #3d3d5c;
+  cursor: pointer; font-size: 14px; flex-shrink: 0;
+  padding: 0 2px; line-height: 1;
+  transition: color 0.15s;
+}
+.vocab-del:hover { color: #e63946; }
+
+/* Export btn */
+.btn-export {
+  width: 100%; margin-top: 10px;
+  background: rgba(230,57,70,0.12);
+  border: 1px solid rgba(230,57,70,0.3);
+  color: #e63946; border-radius: 7px;
+  padding: 8px; font-size: 12px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: background 0.15s;
+}
+.btn-export:hover { background: rgba(230,57,70,0.22); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="flag">🇧🇩</span>
+  <div class="brand">
+    <div class="brand-name">বাংলা Tooltip</div>
+    <div class="brand-sub">English → Bengali</div>
+  </div>
+  <label class="switch">
+    <input type="checkbox" id="toggleSwitch" checked>
+    <span class="slider"></span>
+  </label>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="vocab">📚 Vocabulary <span id="favBadge"></span></button>
+</div>
+
+<!-- HOME -->
+<div class="panel active" id="tab-home">
+  <div class="status-pill" id="statusPill">
+    <span class="status-dot"></span>
+    <span id="statusText">Active on all pages</span>
+  </div>
+
+  <div class="info-box" style="margin-top:12px">
+    <div class="info-row">
+      <span class="info-icon">🖱️</span>
+      <span class="info-text">Hover over any English word to see its বাংলা meaning</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">✌️</span>
+      <span class="info-text">Double-click to translate a selected phrase or sentence</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">☆</span>
+      <span class="info-text">Click the star in the tooltip to save a word to your vocabulary list</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📖</span>
+      <span class="info-text">Example sentences shown when available</span>
+    </div>
+  </div>
+</div>
+
+<!-- VOCAB -->
+<div class="panel" id="tab-vocab">
+  <div class="vocab-header">
+    <span class="vocab-count" id="vocabCount">0 words saved</span>
+    <button class="btn-clear" id="btnClear">Clear all</button>
+  </div>
+  <div class="vocab-list" id="vocabList">
+    <div class="vocab-empty">
+      <span class="emoji">📚</span>
+      No saved words yet.<br>
+      Hover a word and click ☆ to save it.
+    </div>
+  </div>
+  <button class="btn-export" id="btnExport">⬇ Export as Text File</button>
+</div>
+
+<script>
+const toggleSwitch = document.getElementById('toggleSwitch');
+const statusText   = document.getElementById('statusText');
+const statusPill   = document.getElementById('statusPill');
+const favBadge     = document.getElementById('favBadge');
+const vocabCount   = document.getElementById('vocabCount');
+const vocabList    = document.getElementById('vocabList');
+const btnClear     = document.getElementById('btnClear');
+const btnExport    = document.getElementById('btnExport');
+
+let favorites = {};
+
+// ── Tabs ──────────────────────────────────────────
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Toggle ────────────────────────────────────────
+function setEnabled(on) {
+  toggleSwitch.checked = on;
+  statusText.textContent = on ? 'Active on all pages' : 'Paused';
+  statusPill.style.opacity = on ? '1' : '0.5';
+  chrome.storage.local.set({ enabled: on });
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    if (tabs[0]) chrome.tabs.sendMessage(tabs[0].id, { type: 'TOGGLE', enabled: on }).catch(() => {});
+  });
+}
+
+toggleSwitch.addEventListener('change', () => setEnabled(toggleSwitch.checked));
+
+// ── Load state ────────────────────────────────────
+chrome.storage.local.get(['enabled', 'favorites'], (res) => {
+  setEnabled(res.enabled !== false);
+  favorites = res.favorites || {};
+  renderVocab();
+});
+
+// ── Render vocab list ─────────────────────────────
+function renderVocab() {
+  const items = Object.values(favorites).sort((a,b) => b.savedAt - a.savedAt);
+  const count = items.length;
+
+  vocabCount.textContent = count + ' word' + (count !== 1 ? 's' : '') + ' saved';
+  favBadge.textContent   = count > 0 ? ` (${count})` : '';
+
+  if (count === 0) {
+    vocabList.innerHTML = `
+      <div class="vocab-empty">
+        <span class="emoji">📚</span>
+        No saved words yet.<br>
+        Hover a word and click ☆ to save it.
+      </div>`;
+    return;
+  }
+
+  vocabList.innerHTML = items.map(item => `
+    <div class="vocab-item" data-key="${item.word.toLowerCase()}">
+      <span class="vocab-en">${escHtml(item.word)}</span>
+      <span class="vocab-bn">${escHtml(item.bangla)}</span>
+      <button class="vocab-del" data-key="${item.word.toLowerCase()}" title="Remove">✕</button>
+    </div>
+  `).join('');
+
+  vocabList.querySelectorAll('.vocab-del').forEach(btn => {
+    btn.addEventListener('click', () => removeWord(btn.dataset.key));
+  });
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function removeWord(key) {
+  delete favorites[key];
+  chrome.storage.local.set({ favorites });
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    if (tabs[0]) chrome.tabs.sendMessage(tabs[0].id, { type: 'SYNC_FAVS', favorites }).catch(() => {});
+  });
+  renderVocab();
+}
+
+// ── Clear all ─────────────────────────────────────
+btnClear.addEventListener('click', () => {
+  if (!Object.keys(favorites).length) return;
+  if (!confirm('Remove all saved words?')) return;
+  favorites = {};
+  chrome.storage.local.set({ favorites });
+  renderVocab();
+});
+
+// ── Export ────────────────────────────────────────
+btnExport.addEventListener('click', () => {
+  const items = Object.values(favorites).sort((a,b) => b.savedAt - a.savedAt);
+  if (!items.length) return;
+  const lines = ['বাংলা Vocabulary List', '═'.repeat(30), ''];
+  items.forEach(item => {
+    lines.push(`${item.word}  →  ${item.bangla}` + (item.pos ? `  (${item.pos})` : ''));
+  });
+  lines.push('', `Total: ${items.length} words`);
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = 'bangla-vocabulary.txt'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+// ── Live storage updates ──────────────────────────
+chrome.storage.onChanged.addListener((changes) => {
+  if (changes.favorites) {
+    favorites = changes.favorites.newValue || {};
+    renderVocab();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,6 +1,3 @@
-<img width="362" height="270" alt="ss 3" src="https://github.com/user-attachments/assets/d2a2c90f-4008-4a5e-88f6-68b6d660d5c4" />
-<img width="352" height="257" alt="ss2" src="https://github.com/user-attachments/assets/890f09f7-c8e8-41b4-8d56-e08b0ad259a9" />
-<img width="352" height="247" alt="ss1" src="https://github.com/user-attachments/assets/835fa1bf-70cc-4954-8563-d0e921453e26" />
 # 🇧🇩 বাংলা Tooltip — English to Bengali Chrome Extension
 
 > Hover over any English word while reading — instantly see its Bengali meaning, part of speech, and synonyms. No tab switching. No interruptions.
@@ -37,7 +34,10 @@ Zero clicks. Zero tab switching. Focus stays intact.
 | "Fulfillment" | **পরিপূর্ণতা** *(noun)* |
 | "About" | **সম্পর্কে** *(preposition)* |
 
-> 📸 *(Add your screenshots here — drag and drop into GitHub)*
+> 📸
+>  <img width="300" height="200" alt="ss 3" src="https://github.com/user-attachments/assets/d2a2c90f-4008-4a5e-88f6-68b6d660d5c4" />
+   <img width="300" height="200" alt="ss2" src="https://github.com/user-attachments/assets/890f09f7-c8e8-41b4-8d56-e08b0ad259a9" />
+   <img width="300" height="200" alt="ss1" src="https://github.com/user-attachments/assets/835fa1bf-70cc-4954-8563-d0e921453e26" />
 
 ---
 

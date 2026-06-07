@@ -58,7 +58,7 @@ Since this extension is not yet on the Chrome Web Store, install it manually in 
 
 **Step 1** — Download or clone this repository
 ```bash
-[git clone https://github.com/Mif-taa/bangla-tooltip.git]
+git clone https://github.com/Mif-taa/bangla-tooltip.git
 ```
 
 **Step 2** — Open Chrome and navigate to:
@@ -161,7 +161,7 @@ Chrome's Manifest V3 security model blocks content scripts from making cross-ori
 Pull requests are welcome. For major changes, open an issue first.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/bangla-tooltip.git
+git clone https://github.com/Mif-taa/bangla-tooltip.git
 cd bangla-tooltip
 # Load unpacked in chrome://extensions/ for development
 # Edit files → click the refresh icon on the extension card to reload
@@ -171,7 +171,7 @@ cd bangla-tooltip
 
 ## Author
 
-**Rishta** — CSE student at CUET, AI/NLP researcher  
+**Miftahul Jannat Rishta** — CSE student at CUET, AI/NLP researcher  
 Built out of personal frustration while reading English research papers 📖
 
 ---

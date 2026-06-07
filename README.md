@@ -34,7 +34,6 @@ Zero clicks. Zero tab switching. Focus stays intact.
 | "Fulfillment" | **পরিপূর্ণতা** *(noun)* |
 | "About" | **সম্পর্কে** *(preposition)* |
 
-> 📸
 >  <img width="300" height="200" alt="ss 3" src="https://github.com/user-attachments/assets/d2a2c90f-4008-4a5e-88f6-68b6d660d5c4" />
    <img width="300" height="200" alt="ss2" src="https://github.com/user-attachments/assets/890f09f7-c8e8-41b4-8d56-e08b0ad259a9" />
    <img width="300" height="200" alt="ss1" src="https://github.com/user-attachments/assets/835fa1bf-70cc-4954-8563-d0e921453e26" />
@@ -59,7 +58,7 @@ Since this extension is not yet on the Chrome Web Store, install it manually in 
 
 **Step 1** — Download or clone this repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/bangla-tooltip.git
+[git clone https://github.com/Mif-taa/bangla-tooltip.git]
 ```
 
 **Step 2** — Open Chrome and navigate to:
